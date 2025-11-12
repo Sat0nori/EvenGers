@@ -1,0 +1,76 @@
+import { Type } from "class-transformer"
+import { IsBoolean, IsNotEmpty, IsNumber, IsObject, IsOptional, IsString, ValidateNested } from "class-validator"
+
+export class UpdateEventFormDto {
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  name?: string
+
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  description?: string
+
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  startDate: string
+
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  endDate: string
+
+  @IsOptional()
+  @IsNumber()
+  @IsNotEmpty()
+  peopleExpected?: number
+
+  @IsOptional()
+  eventPicture?: string
+
+  @IsOptional()
+  @IsBoolean()
+  @IsNotEmpty()
+  published?: boolean
+
+  @IsOptional()
+  @IsNumber()
+  @IsNotEmpty()
+  addressId?: number
+
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  address: string
+
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  city: string
+
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  zipCode: string
+
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  country: string
+
+  @IsOptional()
+  @IsNumber()
+  @IsNotEmpty()
+  typeId?: number
+
+  @IsOptional()
+  preset: string
+}
+
+export class UpdateEventDto extends UpdateEventFormDto {
+  @IsNumber()
+  @IsNotEmpty()
+  id: number
+}
